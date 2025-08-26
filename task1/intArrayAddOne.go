@@ -12,21 +12,24 @@ import (
 */
 
 func TestIntArrayAddOne() {
-	test := []int{1, 2, 3, 4, 8}
+	test := []int{1, 2, 3, 4, 9}
 	result := intArrayAddOne(test)
 	fmt.Println(result)
 }
 
 func intArrayAddOne(intArr []int) []int {
-	result := make([]int, len(intArr))
+	result := make([]int, 0)
 	var str string
 	for _, v := range intArr {
 		str += strconv.Itoa(v)
 	}
 	dealInt, _ := strconv.Atoi(str)
 	dealInt = dealInt + 1
-	for i := 0; i < len(intArr); i++ {
-
+	dealStr := strconv.Itoa(dealInt)
+	strChar := []byte(dealStr)
+	for i := 0; i < len(strChar); i++ {
+		intRs, _ := strconv.Atoi(string(strChar[i]))
+		result = append(result[0:], intRs)
 	}
 	return result
 }
